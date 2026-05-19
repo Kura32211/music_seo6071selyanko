@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>John Doe Productions</title>
+
+  <meta name="description" content="Музыкальный продюсер John Doe. Концерты, композиции, альбомы и туры." />
+  <meta name="keywords" content="music, producer, concerts, albums, tours, john doe" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .header__wrapper {
+      min-height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      font-size: 22px;
+      color: #666;
+    }
+
+    .nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav a {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: .3s;
+      position: relative;
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 1px;
+      background: #111;
+      transition: .3s;
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .burger span {
+      width: 28px;
+      height: 2px;
+      background: #111;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background: url('img/hero.png') center top/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 120px 20px 60px;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(255,255,255,0.15), rgba(255,255,255,0.15));
+      backdrop-filter: blur(1px);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .hero__content {
+      background: rgba(255,255,255,0.08);
+      padding: 40px 50px;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.15);
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(56px, 9vw, 120px);
+      color: #fff;
+      letter-spacing: 6px;
+      font-weight: 300;
+      text-transform: uppercase;
+      text-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    }
+
+    .hero__subtitle {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: 1px solid rgba(255,255,255,0.7);
+      color: #fff;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 12px;
+      backdrop-filter: blur(5px);
+    }
+
+    .section {
+      padding: 120px 0;
+      position: relative;
+    }
+
+    .section--image {
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      min-height: 850px;
+    }
+
+    .overlay-light::before,
+    .overlay-dark::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    .overlay-light::before {
+      background: rgba(255,255,255,0.55);
+    }
+
+    .overlay-dark::before {
+      background: rgba(0,0,0,0.55);
+    }
+
+    .section__content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .title {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      font-size: clamp(34px, 5vw, 54px);
+      text-align: center;
+      margin-bottom: 60px;
+      font-weight: 300;
+    }
+
+    .title::after {
+      content: '';
+      width: 120px;
+      height: 1px;
+      background: currentColor;
+      display: block;
+      margin: 20px auto 0;
+      opacity: .4;
+    }
+
+    .grid-2 {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .grid-2 > * {
+      flex: 1;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.88);
+      padding: 40px;
+      backdrop-filter: blur(8px);
+      transition: .35s;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card h3 {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 28px;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .card p {
+      line-height: 1.8;
+      color: #666;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 30px;
+      border: 1px solid #111;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      transition: .35s;
+    }
+
+    .btn:hover {
+      background: #111;
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    .btn-light {
+      border: 1px solid rgba(255,255,255,0.8);
+      color: #fff;
+      margin: 10px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-light:hover {
+      background: rgba(255,255,255,0.9);
+      color: #111;
+    }
+
+    .hero-buttons {
+      margin-top: 35px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .albums {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .album {
+      flex: 1 1 calc(50% - 30px);
+      overflow: hidden;
+      position: relative;
+      min-height: 420px;
+      background: #000;
+    }
+
+    .album img {
+      height: 100%;
+      object-fit: cover;
+      transition: .5s;
+    }
+
+    .album:hover img {
+      transform: scale(1.05);
+      opacity: .7;
+    }
+
+    .album__content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 40px;
+      color: #fff;
+      background: linear-gradient(transparent, rgba(0,0,0,.65));
+    }
+
+    .album__content h3 {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 26px;
+      margin-bottom: 10px;
+      font-weight: 300;
+    }
+
+    .slider-section {
+      background: url('img/slider.png') center/cover no-repeat;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+
+    .slider-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+    }
+
+    .quote {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 20px;
+    }
+
+    .quote p {
+      font-size: clamp(20px, 3vw, 34px);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .events {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .event {
+      background: rgba(255,255,255,0.85);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 35px;
+      transition: .3s;
+      border-left: 2px solid #999;
+    }
+
+    .event:hover {
+      transform: translateX(10px);
+    }
+
+    .event h3 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+
+    .history {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .history__item {
+      flex: 1 1 220px;
+      text-align: center;
+      background: rgba(255,255,255,0.85);
+      padding: 40px 20px;
+      transition: .3s;
+    }
+
+    .history__item:hover {
+      transform: translateY(-8px);
+    }
+
+    .history__year {
+      font-family: 'Oswald', sans-serif;
+      font-size: 42px;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      color: #777;
+    }
+
+    .contact {
+      display: flex;
+      gap: 50px;
+      align-items: flex-start;
+    }
+
+    .contact > * {
+      flex: 1;
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form input,
+    .form textarea {
+      padding: 18px;
+      border: 1px solid rgba(0,0,0,0.15);
+      background: rgba(255,255,255,0.9);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .form textarea {
+      min-height: 180px;
+      resize: vertical;
+    }
+
+    .form button {
+      padding: 16px;
+      border: none;
+      background: #111;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .form button:hover {
+      opacity: .85;
+    }
+
+    .footer {
+      background: #111;
+      color: rgba(255,255,255,0.75);
+      padding: 50px 20px;
+      text-align: center;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 992px) {
+
+      .grid-2,
+      .contact {
+        flex-direction: column;
+      }
+
+      .album {
+        flex: 1 1 100%;
+      }
+
+      .nav {
+        gap: 18px;
+      }
+
+    }
+
+    @media (max-width: 768px) {
+
+      .burger {
+        display: flex;
+      }
+
+      .nav {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        flex-direction: column;
+        padding: 30px 20px;
+        display: none;
+      }
+
+      .nav.active {
+        display: flex;
+      }
+
+      .section {
+        padding: 90px 0;
+      }
+
+      .section--image {
+        min-height: auto;
+      }
+
+      .event {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+
+    }
+
+    @media (max-width: 480px) {
+
+      .card {
+        padding: 25px;
+      }
+
+      .album__content {
+        padding: 25px;
+      }
+
+      .event {
+        padding: 25px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="header">
+
+    <div class="container header__wrapper">
+
+      <a href="#" class="logo">John Doe</a>
+
+      <nav class="nav" id="nav">
+        <a href="#about">About</a>
+        <a href="#discography">Discography</a>
+        <a href="#concerts">Tours</a>
+        <a href="#albums">Albums</a>
+        <a href="#events">Events</a>
+        <a href="#history">History</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="burger" id="burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+    </div>
+
+  </header>
+
+  <main>
+
+    <section class="hero" id="about">
+
+      <div class="hero-overlay"></div>
+
+      <div class="hero__content">
+
+        <h1>John Doe</h1>
+
+        <strong class="hero__subtitle">Music Production</strong>
+
+        <div class="hero-buttons">
+          <a href="#albums" class="btn btn-light">Latest Albums</a>
+          <a href="#events" class="btn btn-light">Concert Tours</a>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="section section--image overlay-light" id="discography" style="background-image: url('img/discography.png');">
+
+      <div class="container section__content">
+
+        <h2 class="title">Discography</h2>
+
+        <div class="grid-2" style="margin-top: 280px;">
+
+          <div class="card">
+            <h3>2010 - Present</h3>
+            <p>
+              Atmospheric electronic music inspired by modern cinematic sound and live performances around the world.
+            </p>
+            <a href="#albums" class="btn">Explore Albums</a>
+          </div>
+
+          <div class="card">
+            <h3>Production</h3>
+            <p>
+              Deep ambient textures, analog synthesizers and emotional compositions mixed with modern electronic rhythm.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="section section--image overlay-light" id="concerts" style="background-image: url('img/concerts.png');">
+
+      <div class="container section__content">
+
+        <h2 class="title">Concert Tours</h2>
+
+        <div class="card" style="margin-top: 280px;">
+
+          <h3>World Tour 2025</h3>
+
+          <p>
+            Live performances across Europe, Asia and North America with visual installations and immersive sound.
+          </p>
+
+          <a href="#events" class="btn">View Events</a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="section" id="albums">
+
+      <div class="container">
+
+        <h2 class="title">Latest Compositions</h2>
+
+        <div class="albums">
+
+          <article class="album">
+            <img src="img/compositions.png" alt="Album cover">
+            <div class="album__content">
+              <h3>Sound of Nature</h3>
+              <p>Atmospheric electronic textures and ambient soundscapes.</p>
+            </div>
+          </article>
+
+          <article class="album">
+            <img src="img/cards.png" alt="Album cover">
+            <div class="album__content">
+              <h3>Lost Life</h3>
+              <p>Modern cinematic sound with synthwave influence.</p>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="slider-section">
+
+      <div class="quote">
+
+        <p>
+          “Music is the strongest form of emotion when visuals, atmosphere and sound become one experience.”
+        </p>
+
+      </div>
+
+    </section>
+
+    <section class="section section--image overlay-light" id="events" style="background-image: url('img/upcoming.png');">
+
+      <div class="container section__content">
+
+        <h2 class="title">Upcoming Events</h2>
+
+        <div class="events" style="margin-top: 320px;">
+
+          <div class="event">
+            <div>
+              <h3>London Electronic Hall</h3>
+              <p>April 12, 2025</p>
+            </div>
+            <a href="#contact" class="btn">Tickets</a>
+          </div>
+
+          <div class="event">
+            <div>
+              <h3>Berlin Sound Festival</h3>
+              <p>May 18, 2025</p>
+            </div>
+            <a href="#contact" class="btn">Tickets</a>
+          </div>
+
+          <div class="event">
+            <div>
+              <h3>New York Summer Stage</h3>
+              <p>June 04, 2025</p>
+            </div>
+            <a href="#contact" class="btn">Tickets</a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="section section--image overlay-light" id="history" style="background-image: url('img/history.png');">
+
+      <div class="container section__content">
+
+        <h2 class="title">History</h2>
+
+        <div class="history" style="margin-top: 260px;">
+
+          <div class="history__item">
+            <div class="history__year">2012</div>
+            <p>First independent release and local performances.</p>
+          </div>
+
+          <div class="history__item">
+            <div class="history__year">2016</div>
+            <p>European electronic music tour launched.</p>
+          </div>
+
+          <div class="history__item">
+            <div class="history__year">2020</div>
+            <p>International collaborations and festival appearances.</p>
+          </div>
+
+          <div class="history__item">
+            <div class="history__year">2025</div>
+            <p>Global multimedia performance project.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="section section--image overlay-light" id="contact" style="background-image: url('img/contact.png');">
+
+      <div class="container section__content">
+
+        <h2 class="title">Contact</h2>
+
+        <div class="contact" style="margin-top: 260px;">
+
+          <div class="card">
+
+            <h3>Booking & Management</h3>
+
+            <p>
+              Email: john@music.com
+              <br><br>
+              Phone: +48 123 456 789
+              <br><br>
+              Warsaw, Poland
+            </p>
+
+          </div>
+
+          <form class="form">
+
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="email" placeholder="Your Email" required>
+
+            <textarea placeholder="Your Message"></textarea>
+
+            <button type="submit">Send Message</button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+
+    <p><strong>John Doe Productions</strong> © 2025</p>
+
+  </footer>
+
+  <script>
+
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+
+    burger.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+
+  </script>
+
+</body>
+</html>
